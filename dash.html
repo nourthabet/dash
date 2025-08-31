@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Test Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: #fff
+        }
+
+        :root {
+            --background: #001;
+            --menu_bac: #123;
+            --secoundary: #0481ff;
+            --card: #0d1724;
+            --muted: #102032;
+            --stroke: #1a2b3f;
+            --text-dim: #b9c4d6;
+            --success: #22a344;
+            --warning: #f2c300;
+            --radius: 14px;
+        }
+
+        body {
+            background: var(--background);
+            min-height: 100vh;
+            display: flex;
+            gap: 20px;
+            padding: 18px;
+            font-family: Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif
+        }
+
+        aside {
+            width: 50px;
+            background: var(--menu_bac);
+            height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+            border-radius: 12px
+        }
+
+        ul {
+            list-style: none;
+            height: 90%;
+            position: relative
+        }
+
+        ul li a {
+            text-decoration: none;
+            padding: 10px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            border-radius: 8px;
+            margin: 10px 0
+        }
+
+        ul li a i {
+            font-size: 30px
+        }
+
+        #logout {
+            position: absolute;
+            bottom: 0;
+            width: 100%
+        }
+
+        #logout a {
+            background: red
+        }
+
+        ul li a:hover {
+            background: rgba(255, 255, 255, .1)
+        }
+
+        .profile {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 40px
+        }
+
+        .img-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #fff;
+            flex-shrink: 0;
+            overflow: hidden
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .profile h2 {
+            font-size: 25px;
+            text-transform: uppercase
+        }
+
+        aside:hover {
+            width: 250px;
+            transition: .5s
+        }
+
+        main {
+            flex: 1;
+            min-width: 0
+        }
+
+        .top-card {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            margin-bottom: 14px
+        }
+
+        .top-strip {
+            background: var(--secoundary);
+            border: 1px solid #157fff;
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .top-strip .t-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700
+        }
+
+        .top-strip .t-left i {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .25);
+            color: #fff;
+            font-size: 13px
+        }
+
+        .top-strip .t-right {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .25)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 18px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--stroke);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .card .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #0a2a4a;
+            border: 1px solid #104870
+        }
+
+        .card .icon i {
+            font-size: 18px
+        }
+
+        .card .label {
+            color: var(--text-dim);
+            font-size: .92rem
+        }
+
+        .card .value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: .4px
+        }
+
+        .section-title {
+            background: var(--secoundary);
+            border: 1px solid #157fff;
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-weight: 700
+        }
+
+        .st-icon {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .25)
+        }
+
+        .thead,
+        .row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: 18px;
+            align-items: center
+        }
+
+        .thead {
+            margin: 0 0 10px 0
+        }
+
+        .thead .th {
+            background: var(--secoundary);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid #157fff
+        }
+
+        .table {
+            display: grid;
+            row-gap: 12px
+        }
+
+        .cell {
+            background: var(--muted);
+            border: 1px solid var(--stroke);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            min-width: 76px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .95rem
+        }
+
+        .price {
+            background:  rgba(34, 163, 68, .9);
+            color: #161616;
+        }
+
+        .count {
+            background:rgba(242, 195, 0, .9);
+            color: #161616;
+        }
+    </style>
+</head>
+
+<body>
+    <aside>
+        <ul>
+            <li class="profile">
+                <div class="img-box"><img src="photo.webp" alt="logo"></div>
+                <h2>Nour</h2>
+            </li>
+            <li><a href=""><i class="fa-solid fa-home"></i>
+                    <p>Dashboard</p>
+                </a></li>
+            <li><a href=""><i class=" fa-solid fa-user-group"></i>
+                    <p>Clients</p>
+                </a></li>
+            <li><a href=""><i class="fa-solid fa-table"></i>
+                    <p>Products</p>
+                </a></li>
+            <li><a href=""><i class="fa-solid fa-chart-pie"></i>
+                    <p>Charts</p>
+                </a></li>
+            <li><a href=""><i class="fa-solid fa-pen"></i>
+                    <p>Posts</p>
+                </a></li>
+            <li><a href=""><i class="fa-solid fa-star"></i>
+                    <p>Favourite</p>
+                </a></li>
+            <li><a href=""><i class="fa-solid fa-cog"></i>
+                    <p>Settings</p>
+                </a></li>
+            <li id="logout"><a href=""><i class="fa-solid fa-sign-out"></i>
+                    <p>Logout</p>
+                </a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <div class="top-card">
+            <div class="top-strip">
+                <div class="t-left"><i class="fa-solid fa-chart-column"></i><span>Dashboard</span></div>
+                <div class="t-right"><i class="fa-solid fa-chart-simple"></i></div>
+            </div>
+        </div>
+
+        <section class="stats">
+            <div class="card">
+                <div class="icon"><i class="fa-regular fa-user"></i></div>
+                <div>
+                    <div class="label">Users</div>
+                    <div class="value">255</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-pen"></i></div>
+                <div>
+                    <div class="label">Posts</div>
+                    <div class="value">80</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-table-cells"></i></div>
+                <div>
+                    <div class="label">Products</div>
+                    <div class="value">100</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                <div>
+                    <div class="label">Revenue</div>
+                    <div class="value">$1255</div>
+                </div>
+            </div>
+        </section>
+
+        <h3 class="section-title">
+            <span>Products</span>
+            <span class="st-icon"><i class="fa-solid fa-box"></i></span>
+        </h3>
+
+        <div class="thead">
+            <div class="th">Product</div>
+            <div class="th">Price</div>
+            <div class="th">Count</div>
+        </div>
+
+        <div class="table">
+            <div class="row">
+                <div class="cell">Laptops</div>
+                <div class="cell"><span class="badge price">$15020</span></div>
+                <div class="cell"><span class="badge count">420</span></div>
+            </div>
+            <div class="row">
+                <div class="cell">Tablet</div>
+                <div class="cell"><span class="badge price">$1355</span></div>
+                <div class="cell"><span class="badge count">600</span></div>
+            </div>
+            <div class="row">
+                <div class="cell">Mobiles</div>
+                <div class="cell"><span class="badge price">$1240</span></div>
+                <div class="cell"><span class="badge count">200</span></div>
+            </div>
+            <div class="row">
+                <div class="cell">Mouses</div>
+                <div class="cell"><span class="badge price">$500</span></div>
+                <div class="cell"><span class="badge count">243</span></div>
+            </div>
+            <div class="row">
+                <div class="cell">Laptops</div>
+                <div class="cell"><span class="badge price">$15020</span></div>
+                <div class="cell"><span class="badge count">420</span></div>
+            </div>
+            <div class="row">
+                <div class="cell">Laptops</div>
+                <div class="cell"><span class="badge price">$15020</span></div>
+                <div class="cell"><span class="badge count">420</span></div>
+            </div>
+            <div class="row">
+                <div class="cell">Laptops</div>
+                <div class="cell"><span class="badge price">$15020</span></div>
+                <div class="cell"><span class="badge count">420</span></div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
